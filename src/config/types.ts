@@ -27,6 +27,7 @@ export interface ProfileConfig {
   isBlind: boolean;
   heroName: string | null;
   contact: ContactInfo | null;
+  tripkickLink: string | null;
   personalPortfolioProject: ProjectItem | null;
   extraRoutes: RouteRecordRaw[];
 }

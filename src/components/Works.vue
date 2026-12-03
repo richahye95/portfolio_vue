@@ -177,6 +177,30 @@ const activeIndex = ref(null);
 const projects = [
   {
     size: 'tall',
+    title: 'TripKick · AI 여행 일정 플래너',
+    subtitle: 'AI Personal Project · React · Kakao Maps API (MVP)',
+    image: '/img/works/tripkick_thum.png',
+    modalImage: '/img/works/tripkick_wrap.png',
+    description: [
+      '[개요] <span class="hl">AI 에이전트(Antigravity)와 협업하여 기획·개발·배포까지 직접 구축 중인 개인 사이드 프로젝트</span>입니다. 여행지와 일정을 입력하고 가고 싶은 장소를 담으면 날짜별 최적 동선을 자동 추천해 주는 스마트 여행 루트 플래너로, 현재 핵심 기능 중심의 <span class="hl">초기 MVP 단계</span>를 구현해 라이브 배포했습니다.',
+
+      '[현재 구현 (MVP)] <span class="hl">카카오맵 SDK &amp; Places API</span>를 연동해 장소·맛집·숙소 검색, 상세 리뷰 미리보기, 보관함 담기 기능을 구현했습니다. 담은 장소들의 좌표를 <span class="hl">Haversine 거리 계산 및 최단 경로 알고리즘</span>으로 분석해 <span class="hl">일정 1(최단 거리) · 일정 2(여유 동선)</span>를 자동 생성하고, 날짜별 컬러 마커와 경로선(Polyline)을 지도에 시각화했습니다.',
+
+      '[인터랙션 및 상태관리] 추천·확정 일정에서 <span class="hl">드래그 앤 드롭(Drag &amp; Drop)</span>으로 날짜와 방문 순서를 자유롭게 재배치하면 일별 총 이동 거리(km)가 실시간 재계산되도록 설계했으며, <span class="hl">Zustand persist</span>로 브라우저 내 일정 상태를 유지하고 <span class="hl">Cloudflare Workers</span>로 배포했습니다.',
+
+      '[향후 수정·반영 계획] 현재는 1차 프로토타입 단계로, 앞으로 ① 직선 거리 기반 계산을 <span class="hl">실제 도로·대중교통 기준 이동시간 및 경로 API</span>로 고도화하고, ② <span class="hl">모바일 반응형 UI/UX 최적화</span> 및 지도 인터랙션 개선, ③ <span class="hl">AI 기반 여행 취향별 장소 추천 · 시간대별 상세 스케줄링</span>, ④ <span class="hl">일정 공유 링크 및 계정 기반 클라우드 저장</span> 기능을 순차적으로 반영할 예정입니다.',
+    ],
+    tags: ['AI Project', 'Antigravity', 'React', 'Tailwind CSS', 'Kakao Maps API', 'Zustand'],
+    ...(profile.tripkickLink ? { link: profile.tripkickLink } : {}),
+    meta: [
+      { label: 'Type', value: 'AI 활용 개인 프로젝트 (MVP 진행중)' },
+      { label: 'Stack', value: 'React, Tailwind, Zustand, Kakao Maps' },
+      { label: 'AI Workflow', value: 'Antigravity (기획·개발·배포 협업)' },
+      { label: 'Deploy', value: 'Cloudflare Workers (고도화 예정)' },
+    ],
+  },
+  {
+    size: 'tall',
     title: 'PMG Potal 사내 그룹웨어 ',
     subtitle: 'React · TypeScript · Taliwind CSS',
     image: '/img/works/potal_thum.png',       
@@ -389,19 +413,20 @@ const projects = [
 // 원하는 순서: tall → mixed → tall → mixed → mixed(wide 1행, small 2행) → tall
 const layout = profile.personalPortfolioProject
   ? [
-      // mixed (small 위, wide 아래)
-      { type: 'single', index: 0 },                          // tall
-      { type: 'mixed-wide-top',  wide: 1, smalls: [2, 3] },  // mixed (wide 위, small 아래)
-      { type: 'single', index: 4 },                          // tall
-      { type: 'double-square', squares: [5, 6] },            // 정사각형 2개 세로로
-      { type: 'mixed-small-top', smalls: [7, 8], wide: 9 },
+      { type: 'single', index: 0 },                          // tall (TripKick · AI 개인 프로젝트)
+      { type: 'single', index: 1 },                          // tall (PMG Portal)
+      { type: 'mixed-wide-top',  wide: 2, smalls: [3, 4] },  // mixed (wide 위, small 아래)
+      { type: 'single', index: 5 },                          // tall (BAT glo)
+      { type: 'double-square', squares: [6, 7] },            // 정사각형 2개 세로로
+      { type: 'mixed-small-top', smalls: [8, 9], wide: 10 },
     ]
   : [
-      { type: 'single', index: 0 },                          // tall
-      { type: 'mixed-wide-top',  wide: 1, smalls: [2, 3] },  // mixed (wide 위, small 아래)
-      { type: 'single', index: 4 },                          // tall
-      { type: 'double-square', squares: [5, 6] },            // 정사각형 2개 세로로
-      { type: 'double-square', squares: [7, 8] },            // 개인 포트폴리오 제외, 정사각형 2개 세로로
+      { type: 'single', index: 0 },                          // tall (TripKick · AI 개인 프로젝트, 블라인드 링크 제외)
+      { type: 'single', index: 1 },                          // tall (PMG Portal)
+      { type: 'mixed-wide-top',  wide: 2, smalls: [3, 4] },  // mixed (wide 위, small 아래)
+      { type: 'single', index: 5 },                          // tall (BAT glo)
+      { type: 'double-square', squares: [6, 7] },            // 정사각형 2개 세로로
+      { type: 'double-square', squares: [8, 9] },            // 개인 포트폴리오 제외, 정사각형 2개 세로로
     ];
 
 onMounted(() => {

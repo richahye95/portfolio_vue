@@ -11,6 +11,7 @@ export const profile: ProfileConfig = {
     phone: '010-9230-4170',
     phoneHref: 'tel:+821092304170',
   },
+  tripkickLink: 'https://tripkick.richahye95.workers.dev/',
   personalPortfolioProject: {
     size: 'wide',
     title: '개인 포트폴리오 사이트',
